@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Food | Food Rescue</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f7f5ed;color:#193b2d}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white;box-shadow:0 3px 15px #193b2d0b}
+.logo{font-size:23px;font-weight:800}.logo span{color:#e99a43}
+nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:#193b2d;text-decoration:none;font-size:13px;font-weight:700}
+nav a:hover{color:#d98932}
+.hero{padding:65px 8%;background:#193b2d;color:white}
+.tag{color:#f5b76c;font-size:12px;font-weight:800;letter-spacing:2px}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:52px;margin:15px 0}
+.hero p{max-width:650px;color:#d3ded5;line-height:1.9}
+.content{padding:60px 8%;display:grid;grid-template-columns:1fr 1.2fr;gap:35px;align-items:start}
+.info h2,.form h2{font-size:32px;margin-bottom:15px}
+.info p{color:#718076;line-height:1.8;margin-bottom:20px}
+.tip{background:#e9eddf;padding:22px;border-radius:12px;margin-top:20px}
+.tip h3{margin-bottom:8px}
+.tip p{font-size:14px;margin:0}
+.form{background:white;padding:30px;border-radius:17px}
+.form>p{color:#718076;line-height:1.7;margin-bottom:20px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce2d9;border-radius:8px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;background:#193b2d;color:white;border:0;padding:15px;border-radius:8px;font-weight:800;font-size:15px;margin-top:20px;cursor:pointer}
+#message{color:#237247;font-weight:700;margin-top:15px}
+.note{font-size:12px;color:#718076;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:28px;background:#102b20;color:#d3ded5;font-size:13px}
+@media(max-width:850px){.content{grid-template-columns:1fr}}
+@media(max-width:650px){
+header{flex-direction:column;gap:15px}
+nav{justify-content:flex-start;gap:12px}
+.hero{padding:45px 6%}h1{font-size:40px}
+.content{padding:40px 6%}
+.form{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">FOOD <span>RESCUE.</span></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="impact.html">Our Impact</a>
+<a href="donate.html">Donate Food</a>
+<a href="request-food.html">Request Food</a>
+<a href="food-guide.html">Food Guide</a>
+<a href="wedding-rescue.html">Wedding Rescue</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">COMMUNITY SUPPORT</div>
+<h1>Everyone Deserves Access to Food.</h1>
+<p>Food Rescue aims to encourage a community where people can connect with trusted organizations and explore food assistance opportunities with dignity and respect.</p>
+</section>
+
+<section class="content">
+<div class="info">
+<h2>How Food Requests Work</h2>
+<p>People who need food support can share basic information through a request process. A real organization would review each request and decide whether assistance is available.</p>
+
+<div class="tip">
+<h3>Respect and Privacy</h3>
+<p>Food assistance should always be offered respectfully. Personal information should only be collected when necessary and handled responsibly.</p>
+</div>
+
+<div class="tip">
+<h3>Important Information</h3>
+<p>Submitting this demonstration form does not guarantee food assistance or connect you with a real service provider.</p>
+</div>
+</div>
+
+<div class="form">
+<h2>Food Assistance Request</h2>
+<p>Enter the basic details below to demonstrate a food assistance request.</p>
+
+<form id="requestForm">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter contact number" required>
+
+<label>Your Area</label>
+<input type="text" id="area" placeholder="Area and city" required>
+
+<label>Number of People</label>
+<input type="number" id="people" min="1" placeholder="How many people?" required>
+
+<label>Food Preference</label>
+<select id="food" required>
+<option value="">Select preference</option>
+<option>Cooked Meals</option>
+<option>Basic Grocery Items</option>
+<option>Vegetarian Food</option>
+<option>Any Suitable Food</option>
+</select>
+
+<label>How Soon Is Support Needed?</label>
+<select id="urgency" required>
+<option value="">Select an option</option>
+<option>As Soon As Possible</option>
+<option>Within 2–3 Days</option>
+<option>Within a Week</option>
+</select>
+
+<label>Additional Details</label>
+<textarea id="details" placeholder="Share any relevant information"></textarea>
+
+<button type="submit">Submit Request →</button>
+<p id="message"></p>
+</form>
+
+<p class="note">Demonstration only: this form does not send information to a real organization or provide actual food assistance.</p>
+</div>
+</section>
+
+<footer>FOOD RESCUE — Save Food, Share Hope. © 2026</footer>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit",function(event){
+event.preventDefault();
+const name=document.getElementById("name").value;
+document.getElementById("message").textContent="Thank you, "+name+"! Your demo request has been submitted.";
+this.reset();
+});
+</script>
+
+</body>
+</html>
