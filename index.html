@@ -96,107 +96,59 @@ h1{font-size:42px}
 .grid{grid-template-columns:1fr}
 .footer-grid{grid-template-columns:1fr}
 .section h2,.mission h2{font-size:32px}
-}.menu-btn{
-display:none;
-}
-
+}.menu-btn{display:none}
 @media(max-width:650px){
+.menu-btn{display:block;background:#193b2d;color:white;padding:10px 15px;border:0;border-radius:6px;font-size:22px}
+nav.show{display:flex;flex-direction:column}
+}/* FINAL NAVIGATION FIX */
 
 header{
-position:relative;
-flex-direction:column;
-align-items:flex-start;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
 }
 
 .menu-btn{
-display:block;
-background:#193b2d;
-color:white;
-padding:12px 18px;
-border:0;
-border-radius:8px;
-font-size:24px;
-cursor:pointer;
-}
-
-nav{
-display:none;
-width:100%;
-}
-
-nav.show{
-display:flex;
-flex-direction:column;
-width:100%;
-gap:10px;
-padding-top:15px;
-}
-
-nav.show a{
-display:block;
-width:100%;
-background:#193b2d;
-color:white;
-text-align:center;
-padding:14px;
-border-radius:8px;
-font-size:15px;
-text-decoration:none;
-}
-
-nav.show a:hover{
-background:#e99a43;
-color:#193b2d;
-}
-  /* SAME MENU ON LAPTOP AND MOBILE */
-
-header{
-display:flex;
-flex-direction:row;
-align-items:center;
-justify-content:space-between;
-flex-wrap:wrap;
-}
-
-.menu-btn{
-display:block;
-background:#193b2d;
-color:white;
-padding:10px 16px;
-border:0;
-border-radius:8px;
-font-size:24px;
-cursor:pointer;
+  display:block !important;
+  background:#193b2d;
+  color:white;
+  padding:10px 16px;
+  border:0;
+  border-radius:8px;
+  font-size:24px;
+  cursor:pointer;
 }
 
 header nav{
-display:none;
-width:100%;
-flex-direction:column;
-align-items:stretch;
-gap:10px;
-padding-top:15px;
+  display:none !important;
+  width:100%;
+  flex-direction:column;
+  gap:10px;
+  padding-top:15px;
 }
 
 header nav.show{
-display:flex;
+  display:flex !important;
 }
 
-header nav a{
-display:block;
-width:100%;
-background:#193b2d;
-color:white;
-text-align:center;
-padding:14px;
-border-radius:8px;
-font-size:15px;
-text-decoration:none;
+header nav a,
+header nav a.nav-btn{
+  display:block;
+  width:100%;
+  background:#193b2d;
+  color:white;
+  text-align:center;
+  padding:14px;
+  border-radius:8px;
+  font-size:15px;
+  text-decoration:none;
 }
 
 header nav a:hover{
-background:#e99a43;
-color:#193b2d;
+  background:#e99a43;
+  color:#193b2d;
 }
 </style>
 </head>
