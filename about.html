@@ -5,49 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | Food Rescue</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:#f7f5ed;color:#193b2d}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #193b2d0b}
-.logo{font-size:23px;font-weight:800}.logo span{color:#e99a43}
-nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+
+header{
+padding:18px 7%;display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;background:white;
+position:sticky;top:0;z-index:100;
+box-shadow:0 3px 15px #193b2d0b
+}
+.logo{font-size:23px;font-weight:800;white-space:nowrap}
+.logo span{color:#e99a43}
+
+.menu-btn{
+display:none;background:#193b2d;color:white;
+border:0;border-radius:7px;padding:9px 14px;
+font-size:24px;cursor:pointer
+}
+
+nav{display:flex;align-items:center;gap:17px}
 nav a{color:#193b2d;text-decoration:none;font-size:13px;font-weight:700}
 nav a:hover{color:#d98932}
+nav a.nav-btn{background:#193b2d;color:white;padding:11px 16px;border-radius:7px}
+
 .hero{padding:75px 8%;background:#193b2d;color:white}
 .tag{color:#f5b76c;font-size:12px;font-weight:800;letter-spacing:2px}
 h1,h2{font-family:'Playfair Display',serif}
-h1{font-size:55px;margin:18px 0}
+h1{font-size:55px;margin:18px 0;line-height:1.2}
 .hero p{max-width:700px;color:#d3ded5;line-height:1.9}
+
 .section{padding:65px 8%}
 .section h2{font-size:36px;margin-bottom:15px}
 .section p{color:#718076;line-height:1.9}
+
 .story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .story img{width:100%;height:350px;object-fit:cover;border-radius:18px}
+
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
-.card{background:white;padding:27px;border-radius:15px}
+.card{background:white;padding:27px;border-radius:15px;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #193b2d12}
 .card h3{margin:12px 0}
 .card p{font-size:14px}
 .icon{font-size:30px}
+
 .banner{background:#e9eddf;padding:55px 8%;text-align:center}
 .banner h2{font-size:36px;margin-bottom:15px}
 .banner p{max-width:700px;margin:auto}
-.btn{display:inline-block;background:#e99a43;color:#193b2d;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:800;margin-top:22px}
+
+.btn{
+display:inline-block;background:#e99a43;color:#193b2d;
+text-decoration:none;padding:14px 22px;border-radius:8px;
+font-weight:800;margin-top:22px
+}
+
 footer{text-align:center;padding:30px;background:#102b20;color:#d3ded5;font-size:13px}
-@media(max-width:750px){
-header{position:relative;flex-direction:column;gap:15px}
-nav{justify-content:flex-start;gap:12px}
-.hero{padding:50px 6%}h1{font-size:40px}
+
+@media(max-width:1000px){
+header{padding:17px 5%}
+nav{gap:10px}
+nav a{font-size:12px}
+}
+
+@media(max-width:650px){
+header{padding:16px 6%;flex-wrap:wrap}
+.menu-btn{display:block}
+
+nav{
+display:none;width:100%;flex-direction:column;
+align-items:stretch;gap:8px;padding-top:15px
+}
+nav.show{display:flex}
+
+nav a,nav a.nav-btn{
+display:block;width:100%;text-align:center;
+background:#193b2d;color:white;padding:13px;
+border-radius:7px;font-size:14px
+}
+nav a:hover{background:#e99a43;color:#193b2d}
+
+.hero{padding:50px 6%}
+h1{font-size:40px}
 .section{padding:45px 6%}
 .story,.cards{grid-template-columns:1fr}
 .story img{height:260px}
+.banner{padding:45px 6%}
+.banner h2{font-size:32px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">FOOD <span>RESCUE.</span></div>
-<nav>
+
+<button class="menu-btn" aria-label="Toggle navigation"
+aria-expanded="false"
+onclick="const menu=document.getElementById('mainMenu');const opened=menu.classList.toggle('show');this.setAttribute('aria-expanded',opened);this.innerHTML=opened?'✕':'☰'">
+☰
+</button>
+
+<nav id="mainMenu">
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="impact.html">Our Impact</a>
@@ -55,7 +116,7 @@ nav{justify-content:flex-start;gap:12px}
 <a href="request-food.html">Request Food</a>
 <a href="food-guide.html">Food Guide</a>
 <a href="wedding-rescue.html">Wedding Rescue</a>
-<a href="contact.html">Contact</a>
+<a href="contact.html" class="nav-btn">Contact Us</a>
 </nav>
 </header>
 
@@ -79,10 +140,25 @@ nav{justify-content:flex-start;gap:12px}
 <section class="section">
 <h2>Our Core Values</h2>
 <p>These principles guide the Food Rescue idea.</p>
+
 <div class="cards">
-<div class="card"><div class="icon">🌱</div><h3>Responsibility</h3><p>Respect food resources and prioritize safe handling at every stage.</p></div>
-<div class="card"><div class="icon">🤝</div><h3>Community</h3><p>Encourage cooperation between households, businesses and community groups.</p></div>
-<div class="card"><div class="icon">❤️</div><h3>Dignity</h3><p>Promote respectful food sharing that treats every person with care.</p></div>
+<div class="card">
+<div class="icon">🌱</div>
+<h3>Responsibility</h3>
+<p>Respect food resources and prioritize safe handling at every stage.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Community</h3>
+<p>Encourage cooperation between households, businesses and community groups.</p>
+</div>
+
+<div class="card">
+<div class="icon">❤️</div>
+<h3>Dignity</h3>
+<p>Promote respectful food sharing that treats every person with care.</p>
+</div>
 </div>
 </section>
 
@@ -93,5 +169,6 @@ nav{justify-content:flex-start;gap:12px}
 </section>
 
 <footer>FOOD RESCUE — Save Food, Share Hope. © 2026</footer>
+
 </body>
 </html>
